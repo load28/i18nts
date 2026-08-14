@@ -1,5 +1,7 @@
 # i18nts
 
+**English** · [한국어](./README.ko.md)
+
 Type-safe, schema-first internationalization for TypeScript. No runtime dependencies, no
 build step, no message extraction — just a schema, one dictionary per locale, and a
 chainable `t` whose autocompletion and function params come from the schema.
