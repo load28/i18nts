@@ -1,0 +1,88 @@
+{
+  "name": "i18nts",
+  "version": "0.1.0",
+  "description": "Type-safe, schema-first i18n for TypeScript. Zero runtime dependencies, chainable message access, compile-time checked interpolation params.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "react"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "react": [
+        "./dist/react.d.ts"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "bun run clean && bun run build:js && bun run build:types && bun run smoke",
+    "build:js": "bun scripts/build.ts",
+    "build:types": "tsc -p tsconfig.build.json && bun scripts/emit-cjs-types.ts",
+    "smoke": "bun scripts/smoke.ts && tsc -p tsconfig.smoke.json && tsc -p tsconfig.smoke.legacy.json",
+    "clean": "rm -rf dist react",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "check": "biome check",
+    "format": "biome format --write",
+    "verify": "bun run typecheck && bun run check && bun run test && bun run build"
+  },
+  "keywords": [
+    "i18n",
+    "internationalization",
+    "typescript",
+    "type-safe",
+    "react",
+    "bun"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "typescript": ">=5.4"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.5",
+    "@types/bun": "latest",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

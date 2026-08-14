@@ -1,0 +1,8 @@
+node_modules/
+dist/
+
+# Generated at build time for legacy `moduleResolution: node10` consumers.
+react/
+
+*.log
+.DS_Store
